@@ -1,5 +1,8 @@
 # Ray vLLM Interence
 
+<img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/4e25c077-a15d-4e8b-8187-a0ac4d3734ee" />
+
+
 A service that integrates [vLLM](https://github.com/vllm-project/vllm) with [Ray Serve](https://github.com/ray-project/ray) for fast and scalable LLM serving.
 
 vLLM is an open source LLM inference engine that supports the following features:
