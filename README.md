@@ -1,10 +1,9 @@
 # Ray vLLM Interence
 
+Architecture of integrating Ray serve and vLLM
 <img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/4e25c077-a15d-4e8b-8187-a0ac4d3734ee" />
 
-
-A service that integrates [vLLM](https://github.com/vllm-project/vllm) with [Ray Serve](https://github.com/ray-project/ray) for fast and scalable LLM serving.
-
+Ray serve provides the cluster resources that enable provisioning of model endpoint and other benefits like autoscaling
 vLLM is an open source LLM inference engine that supports the following features:
 
   * Efficient KV cache memory management with PagedAttention
@@ -20,6 +19,7 @@ Deploying vLLM instances with Ray Serve provides the additional features:
   * Multi-server model deployment
   * Autoscaling
   * Failure recovery
+A service that integrates [vLLM](https://github.com/vllm-project/vllm) with [Ray Serve](https://github.com/ray-project/ray) for fast and scalable LLM serving.
 
 ## Setup
 
@@ -91,54 +91,4 @@ Call the service with a system prompt and a user message:
 
 Test streaming response:
 
-    python -m ray_vllm_inference.streaming_client --max-tokens 2048 --user-message "What can I do on a weekend trip to London?"
-
-## Benchmarks
-
-## HTTP service
-
-[Apache Benchmark](https://httpd.apache.org/docs/2.4/programs/ab.html) is a simple tool to benchmark HTTP services.
-
-Install Apache Benchmark:
-
-    sudo apt update
-    sudo apt -y install apache2-utils
-
-Create a file `postdata.json` with a POST request payload. For example:
-
-    {"prompt":"TEST_PROMPT with length N tokens", "max_tokens":128, "temperature":0, "ignore_eos":true}
-
-When benchmarking a LLM you usually want to fix the length of the input prompt and the length of the
-generated output. The `ignore_eos` flag forces the LLM to always generate `max_tokens`. 
-
-Run a benchmark with 1000 requests and 4 concurrent clients:
-
-    ab -T "application/json" -n 1000 -c 4 -p postdata.json http://127.0.0.1:8000/generate
-
-## vLLM throughput
-
-Benchmark Llama-2-7b:
-
-    python benchmark_throughput.py --model="meta-llama/Llama-2-7b-chat-hf" --num-prompts 1000
-
-Output on A100:
-
-    Total time: 131.23s
-    Requests: 1000
-    Input tokens: 557060, output tokens: 149589
-    Throughput: 7.62 requests/s, 5384.72 tokens/s
-
-Benchmark Llama-2-7b with AWQ:
-
-    python benchmark_throughput.py --model="asprenger/meta-llama-Llama-2-7b-chat-hf-gemm-w4-g128-awq" --quantization="awq" --num-prompts 1000
-
-Output on A100:
-
-    Total time: 250.26s
-    Requests: 1000
-    Input tokens: 557060, output tokens: 149589
-    Throughput: 4.00 requests/s, 2823.66 tokens/s
-
-Benchmark Llama-2-7b with SqueezeLLM (w4):
-
-    python benchmark_throughput.py --model="squeeze-ai-lab/sq-llama-2-7b-w4-s0" --quantization="squeezellm" --num-prompts 1000    
+    python -m ray_vllm_inference.streaming_client --max-tokens 2048 --user-message "What can I do on a weekend trip to London?"  
